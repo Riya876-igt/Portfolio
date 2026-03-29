@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Riya Shirsath – Aspiring Tech Enthusiast & Intern at EvolveX. Explore my projects, skills, and journey in tech." />
+  <title>Riya Shirsath | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
+
+  <!-- FORCED LIGHT MODE CSS (GLASSMORPHISM) -->
+  <style>
+    body.light-theme,
+    body.light-mode {
+      --clr-bg: #EAEAE9 !important;
+      /* more distinct off-white */
+      --clr-text: #1E2022 !important;
+      --clr-text-sub: #495057 !important;
+      --clr-muted: #6C757D !important;
+      --clr-dim: #ADB5BD !important;
+      --clr-gold: #8B6508 !important;
+      /* deep golden bronze */
+      --clr-gold-light: #D4AF37 !important;
+      /* metallic gold */
+      --gradient-gold: linear-gradient(135deg, #8B6508, #D4AF37, #C5A028) !important;
+      background: var(--clr-bg) !important;
+      color: var(--clr-text) !important;
+    }
+
+    /* Interactive Spotlight Background */
+    body.light-theme::before,
+    body.light-mode::before {
+      content: '' !important;
+      display: block !important;
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 0 !important;
+      background:
+        /* The mouse spotlight: Original Deep Blue/Purple */
+        radial-gradient(800px circle at var(--mouse-x, 50vw) var(--mouse-y, 50vh),
+          rgba(67, 97, 238, 0.20) 0%,
+          rgba(114, 9, 183, 0.10) 30%,
+          transparent 75%),
+        /* A subtle base gradient in off-white */
+        linear-gradient(145deg, #EAEAE9, #E0E0DF) !important;
+      pointer-events: none !important;
+    }
+
+    body.light-theme::after,
+    body.light-mode::after {
+      display: none !important;
+      /* Hide old gobo */
+    }
+
+    /* Hide ugly corner lamps and static glows */
+    body.light-theme #lamps-container,
+    body.light-mode #lamps-container,
+    body.light-theme #ambient-glow,
+    body.light-mode #ambient-glow {
+      display: none !important;
+    }
+
+    /* Frosted Glass Cards */
+    body.light-theme .about-card,
+    body.light-mode .about-card,
+    body.light-theme .project-card,
+    body.light-mode .project-card,
+    body.light-theme .contact-card,
+    body.light-mode .contact-card,
+    body.light-theme .info-card,
+    body.light-mode .info-card {
+      background: rgba(255, 255, 255, 0.5) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.8) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), inset 0 2px 5px rgba(255, 255, 255, 0.7) !important;
+      transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    }
+
+    body.light-theme .project-card:hover,
+    body.light-mode .project-card:hover {
+      transform: translateY(-8px) !important;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1), inset 0 2px 5px rgba(255, 255, 255, 1) !important;
+    }
+
+    body.light-theme .skill-card:hover .skill-card-front,
+    body.light-mode .skill-card:hover .skill-card-front,
+    body.light-theme .skill-card:hover .skill-card-back,
+    body.light-mode .skill-card:hover .skill-card-back {
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1), inset 0 2px 5px rgba(255, 255, 255, 1) !important;
+    }
+
+    .project-media {
+      width: 100% !important;
+      height: 220px !important; /* increased height */
+      border-radius: 8px !important;
+      overflow: hidden !important;
+      margin-bottom: 20px !important;
+      border: 1px solid rgba(139, 101, 8, 0.2) !important;
+      background: #111 !important; /* Dark background for contain fit */
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .project-screenshot {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important; /* show full image */
+      transition: transform 0.5s ease-out !important;
+    }
+
+    .project-card:hover .project-screenshot {
+      transform: scale(1.03) !important;
+    }
+
+    .project-link {
+      display: inline-block !important;
+      margin-top: 15px !important;
+      color: #8B6508 !important;
+      font-weight: 700 !important;
+      font-size: 0.85rem !important;
+      text-decoration: none !important;
+      letter-spacing: 0.1em !important;
+      text-transform: uppercase !important;
+      transition: opacity 0.3s ease !important;
+    }
+
+    .project-link:hover {
+      opacity: 0.7 !important;
+    }
+
+    /* Update highlight tones and buttons to stand out purely */
+    body.light-theme .highlight,
+    body.light-mode .highlight,
+    body.light-theme .brand,
+    body.light-mode .brand,
+    body.light-theme .playful-heading,
+    body.light-mode .playful-heading {
+      background: var(--gradient-gold) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+    }
+
+    body.light-theme .btn-primary,
+    body.light-mode .btn-primary {
+      background: var(--gradient-gold) !important;
+      color: #fff !important;
+      box-shadow: 0 8px 24px rgba(139, 101, 8, 0.3) !important;
+    }
+
+    body.light-theme .btn-outline,
+    body.light-mode .btn-outline {
+      border-color: #8B6508 !important;
+      color: #8B6508 !important;
+    }
+
+    body.light-theme .hero-badge,
+    body.light-mode .hero-badge,
+    body.light-theme .form-input,
+    body.light-mode .form-input,
+    body.light-theme .social-bubble,
+    body.light-mode .social-bubble {
+      background: rgba(139, 101, 8, 0.05) !important;
+      color: #8B6508 !important;
+      border-color: rgba(139, 101, 8, 0.2) !important;
+    }
+
+    body.light-theme .form-input:focus,
+    body.light-mode .form-input:focus {
+      background: rgba(139, 101, 8, 0.1) !important;
+      border-color: #8B6508 !important;
+    }
+
+    body.light-theme .playful-heading,
+    body.light-mode .playful-heading {
+      color: #8B6508 !important; /* Fallback */
+    }
+
+    @media (max-width: 900px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .contact-form-container {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--clr-border);
+        padding-top: 3rem;
+      }
+      .avatar-ring {
+        width: 320px !important;
+        height: 320px !important;
+      }
+      .gallery-container {
+        max-width: 320px !important;
+        height: 440px !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .avatar-ring {
+        width: 260px !important;
+        height: 260px !important;
+      }
+      body.light-theme .hero-title,
+      body.light-mode .hero-title {
+        font-size: 2.2rem !important;
+      }
+      .gallery-container {
+        max-width: 280px !important;
+        height: 380px !important;
+      }
+      .marquee-text {
+        font-size: 0.85rem !important;
+        padding-right: 40px !important;
+      }
+    }
+
+    @media (pointer: coarse) {
+      #custom-cursor, body.light-mode #custom-cursor {
+        display: none !important;
+      }
+      body.light-mode {
+        cursor: auto !important;
+      }
+      body.light-mode a,
+      body.light-mode button,
+      body.light-mode .project-card,
+      body.light-mode .contact-card {
+        cursor: auto !important;
+      }
+    }
+
+
+    body.light-theme .hero-scroll-hint span,
+    body.light-mode .hero-scroll-hint span {
+      color: #6C757D !important;
+    }
+
+    body.light-theme .lights-toggle,
+    body.light-mode .lights-toggle {
+      background: rgba(139, 101, 8, 0.1) !important;
+      border: 1px solid rgba(139, 101, 8, 0.2) !important;
+      color: #8B6508 !important;
+    }
+
+    /* Premium Typography Upgrades */
+    body.light-theme .hero-title,
+    body.light-mode .hero-title {
+      letter-spacing: -0.04em !important;
+      font-weight: 800 !important;
+    }
+
+    body.light-theme .section-title,
+    body.light-mode .section-title {
+      letter-spacing: -0.02em !important;
+      font-weight: 700 !important;
+    }
+
+    body.light-theme .hero-badge,
+    body.light-mode .hero-badge {
+      letter-spacing: 0.05em !important;
+      text-transform: uppercase !important;
+      font-size: 0.75rem !important;
+    }
+
+    body.light-theme .section-label,
+    body.light-mode .section-label {
+      color: #8B6508 !important;
+      letter-spacing: 0.2em !important;
+      font-weight: 700 !important;
+    }
+
+    body.light-theme #navbar,
+    body.light-mode #navbar {
+      background: rgba(255, 254, 245, 0.5) !important;
+      backdrop-filter: blur(20px) !important;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease !important;
+    }
+
+    body.light-theme #navbar.scrolled,
+    body.light-mode #navbar.scrolled {
+      background: rgba(255, 254, 245, 0.95) !important;
+      backdrop-filter: blur(24px) !important;
+      box-shadow: 0 1px 0 rgba(139, 101, 8, 0.08) !important;
+    }
+
+    body.light-theme footer,
+    body.light-mode footer {
+      background: rgba(250, 250, 250, 0.9) !important;
+      border-top: 1px solid rgba(139, 101, 8, 0.05) !important;
+    }
+
+    /* Cohesive Cream Section Backgrounds */
+    body.light-theme #about, body.light-mode #about,
+    body.light-theme #skills, body.light-mode #skills {
+      background: #FFFEF5 !important; /* Soft Cream */
+    }
+
+    .gallery-container {
+      position: relative !important;
+      width: 100% !important;
+      max-width: 380px !important;
+      height: 520px !important;
+      margin: 0 auto !important;
+    }
+
+    .gallery-label {
+      font-size: 0.7rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.2em !important;
+      color: #8B6508 !important;
+      margin-bottom: 20px !important;
+      display: block !important;
+      text-align: center !important;
+    }
+
+    .gallery-stack {
+      position: relative !important;
+      width: 100% !important;
+      height: 100% !important;
+      cursor: pointer !important;
+    }
+
+    .gallery-item {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      border: 6px solid #fff !important;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      transform-origin: center !important;
+    }
+
+    .gallery-item:nth-child(1) { transform: translateY(0) scale(1); z-index: 5; }
+    .gallery-item:nth-child(2) { transform: translateY(10px) scale(0.95); z-index: 4; opacity: 0.9; }
+    .gallery-item:nth-child(3) { transform: translateY(20px) scale(0.9); z-index: 3; opacity: 0.8; }
+    .gallery-item:nth-child(4) { transform: translateY(30px) scale(0.85); z-index: 2; opacity: 0.7; }
+
+    .gallery-img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      pointer-events: none !important;
+    }
+
+    .gallery-item.flipping {
+      transform: translateX(120%) rotate(15deg) scale(0.9) !important;
+      opacity: 0 !important;
+    }
+
+    /* Moving Golden Marquee Strip */
+    .marquee-strip {
+      background: #000 !important;
+      padding: 16px 0 !important;
+      border-top: 1px solid #D4AF37 !important;
+      border-bottom: 1px solid #D4AF37 !important;
+      overflow: hidden !important;
+      display: flex !important;
+      white-space: nowrap !important;
+      z-index: 10 !important;
+      position: relative !important;
+      width: 100% !important;
+    }
+
+    .marquee-content {
+      display: flex !important;
+      animation: marqueeMoveRight 20s linear infinite !important;
+      width: max-content !important;
+    }
+
+    .marquee-text {
+      color: #D4AF37 !important;
+      font-family: var(--font-display) !important;
+      font-size: 1.1rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.25em !important;
+      padding-right: 60px !important;
+      flex-shrink: 0 !important;
+    }
+
+    @keyframes marqueeMoveRight {
+      0% {
+        transform: translateX(-50%);
+      }
+
+      100% {
+        transform: translateX(0%);
+      }
+    }
+
+    /* Custom Expanding Cursor */
+    body.light-mode {
+      cursor: none !important;
+    }
+
+    body.light-mode a,
+    body.light-mode button,
+    body.light-mode .project-card,
+    body.light-mode .contact-card {
+      cursor: none !important;
+    }
+
+    #custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid rgba(67, 97, 238, 0.8);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s ease, height 0.25s ease, background-color 0.2s ease, border-width 0.2s ease;
+      will-change: width, height, transform;
+      display: none;
+    }
+
+    body.light-mode #custom-cursor {
+      display: block;
+      /* Turn cursor on only in light mode portfolio */
+    }
+
+    #custom-cursor.hovering {
+      width: 48px;
+      height: 48px;
+      background-color: rgba(67, 97, 238, 0.1);
+      border-width: 2px;
+      border-color: rgba(67, 97, 238, 1);
+    }
+
+    .avatar-ring {
+      width: 480px !important;
+      height: 480px !important;
+      background: linear-gradient(135deg, #8B6508, #D4AF37, #FBF5B7, #D4AF37, #8B6508) !important;
+      border-radius: 50% !important;
+      padding: 6px !important;
+      /* The golden border width */
+      box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.2),
+        inset 0 0 15px rgba(255, 255, 255, 0.5),
+        0 0 0 1px rgba(139, 101, 8, 0.4) !important;
+      opacity: 0;
+      animation: blobFadeIn 2s cubic-bezier(0.16, 1, 0.3, 1) forwards, floatBlob 6s ease-in-out infinite !important;
+      transition: transform 0.5s ease-out, box-shadow 0.4s ease !important;
+      perspective: 1200px;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .avatar-ring:hover {
+      transform: scale(1.02) !important;
+      /* gentle pop */
+      box-shadow:
+        0 20px 60px rgba(139, 101, 8, 0.3),
+        0 0 30px rgba(212, 175, 55, 0.4) !important;
+    }
+
+    #heroBlob {
+      width: 100% !important;
+      height: 100% !important;
+      background: #EAEAE9 !important;
+      border-radius: 50% !important;
+      overflow: hidden !important;
+      border: 2px solid #000 !important;
+      /* internal definition */
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2) !important;
+      transition: transform 0.6s cubic-bezier(0.1, 0.8, 0.2, 1) !important;
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+
+    /* Remove the rectangular expansion hover */
+    .avatar-ring:hover #heroBlob {
+      border-radius: 50% !important;
+    }
+
+    body.light-theme #heroBlob,
+    body.light-mode #heroBlob {
+      box-shadow: 0 20px 50px rgba(67, 97, 238, 0.2), inset 0 0 0 8px rgba(255, 255, 255, 0.8) !important;
+    }
+
+    .blob-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover !important;
+      display: block;
+      transition: transform 0.5s ease-out !important;
+    }
+
+    .avatar-ring:hover .blob-img {
+      transform: scale(1.05) !important;
+    }
+
+    @keyframes morphLiquid {
+
+      0%,
+      100% {
+        border-radius: 54% 46% 42% 58% / 46% 58% 42% 54%;
+      }
+
+      33% {
+        border-radius: 44% 56% 58% 42% / 56% 42% 58% 44%;
+      }
+
+      66% {
+        border-radius: 56% 44% 46% 54% / 44% 54% 46% 56%;
+      }
+    }
+
+    @keyframes floatBlob {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-30px);
+      }
+    }
+
+
+
+
+
+
+    @keyframes blobFadeIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="custom-cursor" aria-hidden="true"></div>
+
+  <!-- ===== CINEMATIC INTRO OVERLAY ===== -->
+  <div id="intro-overlay">
+    <div class="grain-layer"></div>
+    <div id="intro-content">
+      <p class="intro-label">✦ &nbsp; portfolio &nbsp; ✦</p>
+      <button id="light-btn" aria-label="Turn on the light to reveal portfolio">
+        <span class="btn-glow-ring"></span>
+        Turn On the Light
+      </button>
+      <p class="intro-hint">click anywhere to enter</p>
+    </div>
+  </div>
+
+
+  <!-- Hidden Switch Board (Mini-game objective) -->
+  <div id="switch-game-container">
+    <p id="game-hint">Find the switch...</p>
+    <div id="switch-board" aria-label="Find and click the light switch">
+      <div class="switch-plate">
+        <div class="screw top"></div>
+        <div class="status-light"></div>
+        <div class="switch-toggle"></div>
+        <div class="screw bottom"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hanging Lamps (Restored for the reveal) -->
+  <div id="lamps-container" aria-hidden="true">
+    <div class="lamp-pivot" id="lamp-pivot-left">
+      <div class="lamp">
+        <div class="lamp-cord"></div>
+        <div class="lamp-housing">
+          <div class="lamp-cap"></div>
+          <div class="lamp-shade"></div>
+          <div class="lamp-bulb" id="bulb-left"></div>
+        </div>
+        <div class="lamp-cone" id="cone-left"></div>
+        <div class="lamp-halo" id="halo-left"></div>
+      </div>
+    </div>
+    <div class="lamp-pivot" id="lamp-pivot-right">
+      <div class="lamp">
+        <div class="lamp-cord"></div>
+        <div class="lamp-housing">
+          <div class="lamp-cap"></div>
+          <div class="lamp-shade"></div>
+          <div class="lamp-bulb" id="bulb-right"></div>
+        </div>
+        <div class="lamp-cone" id="cone-right"></div>
+        <div class="lamp-halo" id="halo-right"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Torchlight Overlay -->
+  <div id="torch-overlay" aria-hidden="true"></div>
+
+  <!-- Ambient warm glow -->
+  <div id="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Dust particles canvas -->
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
+
+  <!-- ===== MAIN PORTFOLIO ===== -->
+  <div id="portfolio-wrap">
+
+    <!-- Navigation -->
+    <nav id="navbar">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">RS<span class="dot">.</span></a>
+        <ul class="nav-links">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="lights-toggle" id="lightsToggle" aria-label="Toggle lights">
+            <span>💡</span> Lights Off
+          </button>
+          <!-- NEW: Theme Toggle -->
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="theme-icon">🌙</span> <span class="theme-text">Dark Mode</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero">
+      <div class="hero-content">
+        <div class="hero-badge"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px; color: var(--clr-gold);"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Welcome to my portfolio</div>
+        <h1 class="hero-title">Hi, I'm <span class="highlight">Riya Shirsath</span></h1>
+        <p class="hero-subtitle">Aspiring Tech Enthusiast &nbsp;·&nbsp; Intern at <span class="brand">EvolveX</span></p>
+        <p class="hero-desc">I build things, break things, and learn along the way. Passionate about technology and
+          driven by curiosity.</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary" id="viewWorkBtn">View My Work</a>
+          <a href="#contact" class="btn btn-outline">Get In Touch</a>
+        </div>
+
+        <!-- NEW: Social Bubbles -->
+        <div class="hero-socials">
+          <!-- Gmail Bubble -->
+          <a href="mailto:shirsathriya143@gmail.com" class="social-bubble" aria-label="Gmail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </a>
+          <!-- LinkedIn Bubble -->
+          <a href="https://www.linkedin.com/in/riya-shirsath-47b5013b8" target="_blank" rel="noopener noreferrer" class="social-bubble" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+          <!-- GitHub Bubble -->
+          <a href="https://github.com/Riya876-igt" target="_blank" rel="noopener noreferrer" class="social-bubble" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          </a>
+        </div>
+
+        <div class="hero-scroll-hint">
+          <span>Scroll down</span>
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="avatar-ring">
+          <div class="avatar-inner" id="heroBlob">
+            <!-- Riya's Photo -->
+            <img src="profile.jpeg" alt="Riya Shirsath" class="blob-img" id="userPhoto" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MOVING MARQUEE STRIP ===== -->
+    <div class="marquee-strip">
+      <div class="marquee-content">
+        <span class="marquee-text">✦ welcome to my portfolio ✦</span>
+        <span class="marquee-text">✦ welcome to my portfolio ✦</span>
+        <span class="marquee-text">✦ welcome to my portfolio ✦</span>
+        <span class="marquee-text">✦ welcome to my portfolio ✦</span>
+        <span class="marquee-text">✦ welcome to my portfolio ✦</span>
+        <span class="marquee-text">✦ welcome to my portfolio ✦</span>
+        <span class="marquee-text">✦ welcome to my portfolio ✦</span>
+        <span class="marquee-text">✦ welcome to my portfolio ✦</span>
+      </div>
+    </div>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+      <div class="section-inner">
+        <div class="section-label">01 — Who I Am</div>
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>I am a <strong>passionate and curious learner</strong> currently starting my professional journey as an
+              intern at <span class="brand">EvolveX</span>. I enjoy exploring technology, building projects, and
+              continuously improving my skills.</p>
+            <p>I am eager to gain real-world experience, collaborate with others, and grow in the tech industry. Every
+              challenge is an opportunity to learn something new.</p>
+            <div class="about-stats">
+              <div class="stat"><span class="stat-number">3+</span><span class="stat-label">Projects</span></div>
+              <div class="stat"><span class="stat-number">1</span><span class="stat-label">Internship</span></div>
+              <div class="stat"><span class="stat-number">∞</span><span class="stat-label">Curiosity</span></div>
+            </div>
+          </div>
+          <div class="gallery-container">
+            <span class="gallery-label">✦ Gallery ✦</span>
+            <div class="gallery-stack" id="galleryStack">
+              <!-- Newly added files from your directory -->
+              <div class="gallery-item">
+                <img src="Teamlead.jpeg" alt="Team Lead" class="gallery-img">
+              </div>
+              <div class="gallery-item">
+                <img src="Certificate.jpeg" alt="Certificate" class="gallery-img">
+              </div>
+              <div class="gallery-item">
+                <img src="Arduino .jpeg" alt="Arduino Project" class="gallery-img">
+              </div>
+              <div class="gallery-item">
+                <img src="DJnight.jpeg" alt="DJ Night" class="gallery-img">
+              </div>
+            </div>
+            <p style="text-align:center; font-size:0.7rem; color:#8B6508; margin-top:15px; letter-spacing:0.05em;">Click photos to flip</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects">
+      <div class="section-inner">
+        <div class="section-label">02 — What I've Built</div>
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+
+          <div class="project-card" id="proj-jule" onclick="window.open('https://jule-ai-xsfm.vercel.app/frontend/index.html', '_blank')" style="cursor: pointer;">
+            <div class="project-media">
+              <img src="JULEAI (2).png" alt="Jule AI Dashboard" class="project-screenshot">
+            </div>
+            <div class="project-top">
+              <span class="project-badge">Featured — AI System</span>
+            </div>
+            <h3 class="project-name">JULE AI</h3>
+            <p class="project-desc">India's most advanced AI system for lawyers — analyze case narratives, predict outcomes, identify legal strengths and generate courtroom-ready strategies in seconds.</p>
+            <div class="project-link">Visit Website →</div>
+          </div>
+
+          <div class="project-card" id="proj-portfolio" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="cursor: pointer;">
+            <div class="project-media">
+              <img src="Portfolio.png" alt="Portfolio Dashboard" class="project-screenshot">
+            </div>
+            <div class="project-top">
+              <span class="project-badge">Live — Personal Portfolio</span>
+            </div>
+            <h3 class="project-name">Portfolio Website</h3>
+            <p class="project-desc">This very portfolio — built with a cinematic lamp-reveal experience using pure HTML, CSS, and JavaScript. Features physics-based lamp animations and a premium liquid-morphing avatar.</p>
+            <div class="project-link">View My Site ↑</div>
+          </div>
+
+          <div class="project-card" id="proj-mini" onclick="const v = this.querySelector('video'); v.paused ? v.play() : v.pause();" style="cursor: pointer;">
+            <div class="project-media">
+              <video src="Microproject.mp4" class="project-screenshot" muted loop playsinline></video>
+            </div>
+            <div class="project-top">
+              <span class="project-badge">Hardware — Arduino</span>
+            </div>
+            <h3 class="project-name">Mini Tech Project</h3>
+            <p class="project-desc">An Arduino Uno Line Follower Robot is an autonomous robot that follows a predefined path, usually a black line on a white surface. It uses IR sensors to detect the line and sends signals to the microcontroller.</p>
+            <div class="project-link">Watch Demo ▶</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills">
+      <div class="section-inner">
+        <div class="section-label">03 — What I Know</div>
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+
+          <!-- Skill Card 1: C Language -->
+          <div class="skill-card" id="skill-c" onclick="this.classList.toggle('flipped')">
+            <div class="skill-card-inner">
+              <div class="skill-card-front">
+                <h4 class="skill-name-front">C Language</h4>
+                <div class="flip-hint">Flip to see</div>
+              </div>
+              <div class="skill-card-back">
+                <h4 class="skill-name">C Language</h4>
+                <p class="skill-desc">Foundational programming with C, focusing on logic, memory management, and efficient coding.</p>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--fill:80%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Card 2: Python -->
+          <div class="skill-card" id="skill-python" onclick="this.classList.toggle('flipped')">
+            <div class="skill-card-inner">
+              <div class="skill-card-front">
+                <h4 class="skill-name-front">Python</h4>
+                <div class="flip-hint">Flip to see</div>
+              </div>
+              <div class="skill-card-back">
+                <h4 class="skill-name">Python</h4>
+                <p class="skill-desc">Scripting, automation, and exploring data with Python for practical problem-solving.</p>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--fill:65%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Card 3: AI Tools -->
+          <div class="skill-card" id="skill-ai" onclick="this.classList.toggle('flipped')">
+            <div class="skill-card-inner">
+              <div class="skill-card-front">
+                <h4 class="skill-name-front">AI Tools</h4>
+                <div class="flip-hint">Flip to see</div>
+              </div>
+              <div class="skill-card-back">
+                <h4 class="skill-name">AI Tools</h4>
+                <p class="skill-desc">Leveraging modern AI tools to boost productivity and innovate solutions.</p>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--fill:75%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Card 4: Problem Solving -->
+          <div class="skill-card" id="skill-problem" onclick="this.classList.toggle('flipped')">
+            <div class="skill-card-inner">
+              <div class="skill-card-front">
+                <h4 class="skill-name-front">Problem Solving</h4>
+                <div class="flip-hint">Flip to see</div>
+              </div>
+              <div class="skill-card-back">
+                <h4 class="skill-name">Problem Solving</h4>
+                <p class="skill-desc">Analytical thinking and breaking complex challenges into manageable parts.</p>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--fill:85%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Card 5: Communication -->
+          <div class="skill-card" id="skill-comm" onclick="this.classList.toggle('flipped')">
+            <div class="skill-card-inner">
+              <div class="skill-card-front">
+                <h4 class="skill-name-front">Communication</h4>
+                <div class="flip-hint">Flip to see</div>
+              </div>
+              <div class="skill-card-back">
+                <h4 class="skill-name">Communication</h4>
+                <p class="skill-desc">Clear, concise communication — both in writing and in collaborative team settings.</p>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--fill:90%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Card 6: Always Learning -->
+          <div class="skill-card skill-learning" id="skill-growing" onclick="this.classList.toggle('flipped')">
+            <div class="skill-card-inner">
+              <div class="skill-card-front">
+                <h4 class="skill-name-front">Always Learning</h4>
+                <div class="flip-hint">Flip to see</div>
+              </div>
+              <div class="skill-card-back">
+                <h4 class="skill-name">Always Learning</h4>
+                <p class="skill-desc">Continuously growing, exploring new technologies, and embracing challenges head-on.</p>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--fill:100%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-inner">
+        <div class="section-label">04 — Let's Connect</div>
+        <h2 class="section-title">Contact</h2>
+        
+        <div class="contact-layout">
+          <!-- Left Column: Info & Links -->
+          <div class="contact-info">
+            <p class="contact-subtitle">I'd love to hear from you! Whether it's a project, collaboration, or just a chat about tech — feel free to reach out.</p>
+            
+            <div class="contact-grid">
+              <!-- Gmail Card -->
+              <a href="mailto:shirsathriya143@gmail.com" class="contact-card" id="contact-email">
+                <div class="contact-icon brand-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
+                <div class="contact-info-text">
+                  <span class="contact-label">Send me an email</span>
+                  <span class="contact-value">shirsathriya143@gmail.com</span>
+                </div>
+                <span class="contact-arrow">→</span>
+              </a>
+
+              <!-- LinkedIn Card -->
+              <a href="https://www.linkedin.com/in/riya-shirsath-47b5013b8" target="_blank" rel="noopener noreferrer" class="contact-card" id="contact-linkedin">
+                <div class="contact-icon brand-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </div>
+                <div class="contact-info-text">
+                  <span class="contact-label">Connect on LinkedIn</span>
+                  <span class="contact-value">riya-shirsath-47b5013b8</span>
+                </div>
+                <span class="contact-arrow">→</span>
+              </a>
+
+              <!-- GitHub Card -->
+              <a href="https://github.com/Riya876-igt" target="_blank" rel="noopener noreferrer" class="contact-card" id="contact-github">
+                <div class="contact-icon brand-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </div>
+                <div class="contact-info-text">
+                  <span class="contact-label">Follow on GitHub</span>
+                  <span class="contact-value">Riya876-igt</span>
+                </div>
+                <span class="contact-arrow">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Form -->
+          <div class="contact-form-container">
+            <h3 class="playful-heading">I think i can convince you better on a call, so let's connect?</h3>
+            
+            <form id="contact-form" action="https://formspree.io/f/maqlqare" method="POST" class="contact-form">
+              <!-- Name Field -->
+              <div class="form-group">
+                <label for="name" class="form-label">Name</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">👤</span>
+                  <input type="text" id="name" name="name" placeholder="Enter your name" required class="form-input">
+                </div>
+              </div>
+
+              <!-- Email Field -->
+              <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">📧</span>
+                  <input type="email" id="email" name="email" placeholder="Enter your email" required class="form-input">
+                </div>
+              </div>
+
+              <!-- Message Field -->
+              <div class="form-group">
+                <label for="message" class="form-label">Message</label>
+                <div class="input-wrapper">
+                  <span class="input-icon textarea-icon">💬</span>
+                  <textarea id="message" name="message" rows="4" placeholder="How can I help you?" required class="form-input"></textarea>
+                </div>
+              </div>
+
+              <!-- Spam Protection (Honeypot) -->
+              <input type="text" name="_gotcha" style="display:none">
+
+              <!-- Submit Button -->
+              <button type="submit" id="submit-btn" class="btn btn-primary submit-btn">
+                <span class="btn-text">Send Message</span>
+                <span class="btn-loader"></span>
+              </button>
+
+              <!-- Status Messages -->
+              <div id="form-status" class="form-status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <span>Designed &amp; Built by <strong>Riya Shirsath</strong></span>
+        <span class="footer-year">© 2026</span>
+      </div>
+    </footer>
+
+  </div><!-- /portfolio-wrap -->
+
+  <script src="script.js?v=3"></script>
+  <script>
+    const customCursor = document.getElementById('custom-cursor');
+    const heroBlob = document.getElementById('heroBlob');
+
+    // Universal mouse tracking for the interactive glassmorphism spotlight & custom cursor
+    window.addEventListener('mousemove', function (e) {
+      document.documentElement.style.setProperty('--mouse-x', e.clientX + 'px');
+      document.documentElement.style.setProperty('--mouse-y', e.clientY + 'px');
+
+      // Update expanding circle cursor immediately
+      if (customCursor) {
+        customCursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+      }
+
+      // Premium Parallax Tilt Effect for the Liquid Blob
+      if (heroBlob) {
+        const xOffset = (e.clientX / window.innerWidth - 0.5) * 2; // Range -1 to 1
+        const yOffset = (e.clientY / window.innerHeight - 0.5) * 2; // Range -1 to 1
+
+        // Fluid tilt mechanism and opposite translation for weightlessness
+        heroBlob.style.transform = `rotateX(${yOffset * -12}deg) rotateY(${xOffset * 12}deg) translate(${xOffset * -15}px, ${yOffset * -15}px)`;
+      }
+    });
+
+    // Apply expanding hover effect to clickable elements AND the avatar ring AND gallery
+    document.querySelectorAll('a, button, .project-card, .contact-card, .avatar-ring, .gallery-stack, .social-bubble').forEach(el => {
+      el.addEventListener('mouseenter', () => customCursor.classList.add('hovering'));
+      el.addEventListener('mouseleave', () => customCursor.classList.remove('hovering'));
+    });
+
+    // Gallery Stack Logic
+    const galleryStack = document.getElementById('galleryStack');
+    if(galleryStack) {
+      galleryStack.addEventListener('click', () => {
+        const topCard = galleryStack.firstElementChild;
+        if(!topCard) return;
+        
+        // Start flip animation
+        topCard.classList.add('flipping');
+        
+        setTimeout(() => {
+          // Move to bottom of stack
+          galleryStack.appendChild(topCard);
+          // Reset position for when it comes back to the top
+          topCard.classList.remove('flipping');
+        }, 500);
+      });
+    }
+
+  </script>
+</body>
+
+</html>
